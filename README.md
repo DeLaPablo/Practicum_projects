@@ -17,6 +17,7 @@
 | 7 | [Доставка еды: метрики и дашборд](07_sql_food_delivery_metrics_dashboard) | DAU, конверсия, средний чек, LTV и Retention сервиса доставки; дашборд с аналитической запиской | SQL, PostgreSQL, DataLens |
 | 8 | [A/B-тест алгоритма рекомендаций](08_ab_test_recommendations) | Расчёт параметров A/B-теста, мониторинг корректности и оценка результата z-тестом для долей | Python, pandas, statsmodels |
 | 9 | [Яндекс Книги: метрики, гипотеза и A/B-тест](09_yandex_books_ab_test) | SQL-метрики сервиса, проверка гипотезы Москва vs Санкт-Петербург и оценка A/B-теста интерфейса интернет-магазина | SQL, Python, SciPy, statsmodels |
+| 10 | [Procrastinate Pro+: юнит-экономика каналов](10_procrastinate_pro_unit_economics) | Когортный анализ CAC, LTV и ROI за 28 дней: почему выручка отстаёт от затрат и какие каналы привлечения не окупаются | Python, pandas, seaborn |
 
 ## Структура репозитория
 ```
@@ -29,7 +30,8 @@ Practicum_projects/
 ├── 06_python_hypothesis_testing_scooters/ # тетрадь .ipynb + README
 ├── 07_sql_food_delivery_metrics_dashboard/ # SQL-запросы, дашборд DataLens + README
 ├── 08_ab_test_recommendations/          # тетрадь .ipynb + README
-└── 09_yandex_books_ab_test/             # SQL-запросы, тетрадь .ipynb + README
+├── 09_yandex_books_ab_test/             # SQL-запросы, тетрадь .ipynb + README
+└── 10_procrastinate_pro_unit_economics/ # тетрадь .ipynb + README
 ```
 
 ## Контакты

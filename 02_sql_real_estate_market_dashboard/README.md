@@ -1,32 +1,34 @@
-# Рынок недвижимости Санкт-Петербурга и Ленинградской области (SQL + дашборд)
+# Real Estate Market of Saint Petersburg and Leningrad Region (SQL + Dashboard)
 
-## Описание проекта
-Анализ объявлений о продаже квартир для агентства недвижимости, которое планирует выход на рынок Санкт-Петербурга и Ленинградской области.
+**English** | [Русский](README.ru.md)
 
-**Цель:** найти самые привлекательные сегменты недвижимости по времени активности объявлений и выявить сезонность рынка, чтобы спланировать бизнес-стратегию и маркетинговые кампании.
+## Overview
+An analysis of apartment sale listings for a real estate agency planning to enter the Saint Petersburg and Leningrad Region market.
 
-**Данные:** схема `real_estate` в PostgreSQL — объявления (даты публикации, срок активности, цена), характеристики квартир (площадь, комнаты, балконы, этажность, потолки), города и типы населённых пунктов.
+**Goal:** find the most attractive property segments by listing activity time and identify market seasonality to plan the business strategy and marketing campaigns.
 
-**Что сделано:**
-- первичное исследование данных: размер таблиц, дубликаты, целостность связей, пропуски;
-- фильтрация выбросов по 99-му перцентилю;
-- ad hoc задача 1: сегментация объявлений по сроку активности (1–30, 31–90, 91–180, 181+ дней) и сравнение характеристик объектов в Петербурге и области;
-- ad hoc задача 2: сезонность публикаций и снятий объявлений по месяцам;
-- интерактивный дашборд в Yandex DataLens с фильтрами для бизнес-пользователей.
+**Data:** the `real_estate` schema in PostgreSQL — listings (publication dates, days on market, price), apartment features (area, rooms, balconies, number of floors, ceiling height), cities and settlement types.
 
-**Инструменты:** SQL (PostgreSQL): CTE, оконные функции, `PERCENTILE_DISC`, `CASE`; DBeaver; Yandex DataLens.
+**What I did:**
+- initial data exploration: table sizes, duplicates, referential integrity, missing values;
+- outlier filtering at the 99th percentile;
+- ad hoc task 1: segmented listings by days on market (1–30, 31–90, 91–180, 181+ days) and compared property features in Saint Petersburg and the region;
+- ad hoc task 2: monthly seasonality of listing publications and removals;
+- an interactive Yandex DataLens dashboard with filters for business users.
 
-**Дашборд:** https://datalens.yandex/n2kz9oridvnq7
+**Tools:** SQL (PostgreSQL): CTEs, window functions, `PERCENTILE_DISC`, `CASE`; DBeaver; Yandex DataLens.
 
-## Выводы
-- Больше всего объявлений висят **более полугода** (31% в Петербурге и в области) или снимаются за 1–3 месяца.
-- Дольше продаются **более крупные объекты**: средняя площадь растёт с 54,7 м² (1–30 дней) до 65,8 м² (181+ дней) в Петербурге. Цена квадратного метра со сроком продажи связана слабо.
-- Петербург дороже и «выше» области: **109–115 тыс. ₽/м² против 67–72 тыс. ₽/м²**, 11–13 этажей в доме против 7–8.
-- Самый активный период рынка — **осень (сентябрь–ноябрь)**: пик и публикаций (ноябрь — 11,2%), и снятий (октябрь — 10,3%). Меньше всего публикаций в январе и мае.
-- Цена квадратного метра и площадь по месяцам меняются незначительно: сезонность проявляется в количестве сделок, а не в характеристиках объектов.
+**Dashboard:** https://datalens.yandex/n2kz9oridvnq7
 
-**Рекомендации:** запускать рекламные кампании для продавцов в конце лета — начале осени; для крупных квартир, которые продаются дольше, отдельно продумывать цену и продвижение в пиковые месяцы.
+## Results
+- Most listings either stay up **for more than six months** (31% in both Saint Petersburg and the region) or are removed within 1–3 months.
+- **Larger properties** take longer to sell: in Saint Petersburg the average area grows from 54.7 m² (1–30 days) to 65.8 m² (181+ days). Price per square meter is only weakly related to time on market.
+- Saint Petersburg is more expensive and has taller buildings than the region: **109–115 thousand RUB/m² vs 67–72 thousand RUB/m²**, 11–13 floors vs 7–8.
+- The market is most active **in autumn (September–November)**: this is the peak for both publications (November — 11.2%) and removals (October — 10.3%). January and May have the fewest publications.
+- Price per square meter and area change only slightly by month: seasonality shows up in the number of deals, not in property features.
 
-## Файлы
-- `01_data_exploration.sql` — первичное исследование и проверка качества данных.
-- `02_adhoc_analysis.sql` — решение ad hoc задач: время активности объявлений и сезонность.
+**Recommendations:** launch advertising campaigns for sellers in late summer and early autumn; for large apartments, which take longer to sell, plan pricing and promotion separately for the peak months.
+
+## Files
+- `01_data_exploration.sql` — initial exploration and data quality checks.
+- `02_adhoc_analysis.sql` — ad hoc tasks: listing activity time and seasonality.

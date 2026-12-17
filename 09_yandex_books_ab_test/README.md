@@ -1,50 +1,52 @@
-# Яндекс Книги: продуктовые метрики, проверка гипотезы и A/B-тест интерфейса (SQL, Python)
+# Yandex Books: Product Metrics, Hypothesis Testing and an Interface A/B Test (SQL, Python)
 
-## Описание проекта
-Итоговый проект модуля из трёх исследований:
-1. **SQL:** расчёт продуктовых метрик сервиса Яндекс Книги — MAU авторов и произведений, Retention, LTV и выручка с часа чтения.
-2. **Python:** проверка гипотезы о том, что пользователи из Санкт-Петербурга читают и слушают больше, чем пользователи из Москвы.
-3. **Python:** оценка корректности и результатов A/B-теста нового интерфейса интернет-магазина BitMotion Kit.
+**English** | [Русский](README.ru.md)
 
-**Цель:** посчитать ключевые метрики сервиса, проверить, влияет ли город на активность пользователей, и решить, улучшает ли новый интерфейс конверсию в покупку.
+## Overview
+The final project of a course module, made up of three studies:
+1. **SQL:** product metrics for the Yandex Books service — MAU of authors and titles, Retention, LTV and revenue per hour of reading.
+2. **Python:** testing the hypothesis that users in Saint Petersburg read and listen more than users in Moscow.
+3. **Python:** evaluating the correctness and results of an A/B test of a new interface for the BitMotion Kit online store.
 
-**Данные:**
-- база Яндекс Книг за 01.09–11.12.2024 (PostgreSQL): прослушивания и прочтения, контент, авторы, города;
-- выгрузка часов активности пользователей Москвы и Санкт-Петербурга за тот же период;
-- участники и события A/B-теста `interface_eu_test` за декабрь 2020.
+**Goal:** calculate the service's key metrics, check whether the city affects user activity, and decide whether the new interface improves purchase conversion.
 
-**Что сделано:**
-- SQL-запросы: топ авторов и произведений по MAU, ежедневный Retention когорты, LTV по городам, выручка с часа чтения;
-- очистка выборки для гипотезы: исключены пользователи, встречающиеся в обоих городах; сравнение распределений;
-- односторонний t-тест Уэлча (α = 0,05);
-- проверка корректности A/B-теста: соответствие ТЗ, пересечения групп, участники конкурирующего теста, дубликаты и служебные события;
-- горизонт анализа — 7 дней после регистрации; расчёт необходимой выборки (`statsmodels`);
-- односторонний z-тест для долей и доверительный интервал эффекта.
+**Data:**
+- the Yandex Books database for 01.09–11.12.2024 (PostgreSQL): listening and reading sessions, content, authors, cities;
+- an export of activity hours for users in Moscow and Saint Petersburg for the same period;
+- participants and events of the `interface_eu_test` A/B test from December 2020.
 
-**Инструменты:** SQL (PostgreSQL); Python: pandas, numpy, SciPy, statsmodels, matplotlib, seaborn; Jupyter Notebook.
+**What I did:**
+- SQL queries: top authors and titles by MAU, daily cohort Retention, LTV by city, revenue per hour of reading;
+- cleaned the sample for the hypothesis test: excluded users who appear in both cities; compared the distributions;
+- one-sided Welch's t-test (α = 0.05);
+- checked the A/B test setup: compliance with the spec, group overlap, participants of a competing test, duplicates and service events;
+- set the analysis horizon to 7 days after registration; calculated the required sample size (`statsmodels`);
+- one-sided z-test for proportions and a confidence interval for the effect.
 
-## Выводы
+**Tools:** SQL (PostgreSQL); Python: pandas, numpy, SciPy, statsmodels, matplotlib, seaborn; Jupyter Notebook.
 
-### Метрики Яндекс Книг (01.09–11.12.2024)
-- **Топ авторов по MAU в ноябре:** Андрей Усачёв — 7 107, Лиана Шнайдер — 3 338, Игорь Носов — 3 063. Топ-3 произведения — детские аудиокниги.
-- **Retention когорты 2 декабря** (4 259 пользователей): на первый день возвращаются 63%, минимум — 47% на пятый день (суббота), дальше плато около 52–54%; виден недельный цикл.
-- **LTV за период:** Москва — 764,55 ₽ (16 808 пользователей), Санкт-Петербург — 731,82 ₽ (12 559 пользователей).
-- **Выручка с часа чтения снижается:** 61,70 ₽ в сентябре → 53,09 ₽ в октябре → 51,04 ₽ в ноябре: часы чтения растут быстрее MAU.
+## Results
 
-### Москва vs Санкт-Петербург
-- Исключены 244 пользователя, встречавшиеся в обоих городах (488 строк); осталось 5 990 пользователей в Москве и 2 306 в Санкт-Петербурге.
-- Средняя активность — 10,85 ч и 11,26 ч, медианы около 0,9 ч в обоих городах; распределение сильно скошено вправо (максимум 857–979 ч).
-- Односторонний t-тест Уэлча: **p-value = 0,33** — оснований отвергнуть нулевую гипотезу нет. По этим данным город на активность пользователей не влияет.
+### Yandex Books metrics (01.09–11.12.2024)
+- **Top authors by MAU in November:** Andrey Usachev — 7,107, Liana Shnaider — 3,338, Igor Nosov — 3,063. The top 3 titles are children's audiobooks.
+- **Retention of the December 2 cohort** (4,259 users): 63% return on day 1, the minimum is 47% on day 5 (a Saturday), then a plateau at about 52–54%; a weekly cycle is visible.
+- **LTV for the period:** Moscow — 764.55 RUB (16,808 users), Saint Petersburg — 731.82 RUB (12,559 users).
+- **Revenue per hour of reading is declining:** 61.70 RUB in September → 53.09 RUB in October → 51.04 RUB in November: reading hours grow faster than MAU.
 
-### A/B-тест нового интерфейса
-- Удалены 36 318 дубликатов событий и служебные записи `GLOBAL`; исключены все **887 участников конкурирующего теста** `recommender_system_test`.
-- В анализе 4 952 пользователя в группе A и 5 011 в группе B (разница 1,18%). Для MDE +3 п.п. при базе 30%, α = 0,05 и мощности 80% нужно **2 964 на группу** — выборка достаточна.
-- Конверсия в покупку за 7 дней: **A — 27,81%, B — 29,54%**, рост +1,73 п.п. (+6,2%).
-- Односторонний z-тест: **p-value = 0,028** — рост статистически значим. Но двусторонний 95%-й доверительный интервал эффекта — от −0,05 до +3,51 п.п., а односторонняя нижняя граница — всего +0,24 п.п.: результат пограничный, целевой рост +3 п.п. не достигнут.
+### Moscow vs Saint Petersburg
+- Excluded 244 users who appeared in both cities (488 rows), leaving 5,990 users in Moscow and 2,306 in Saint Petersburg.
+- Average activity is 10.85 h and 11.26 h, with medians of about 0.9 h in both cities; the distribution is heavily right-skewed (maximum 857–979 h).
+- One-sided Welch's t-test: **p-value = 0.33** — no grounds to reject the null hypothesis. According to this data, the city does not affect user activity.
 
-**Рекомендации:** новый интерфейс можно рассматривать к внедрению после проверки защитных метрик и поведения в сегментах; ожидаемый эффект скорректировать до ~1,5–2 п.п.; для уверенного подтверждения — продлить или повторить тест.
+### A/B test of the new interface
+- Removed 36,318 duplicate events and `GLOBAL` service records; excluded all **887 participants of the competing** `recommender_system_test`.
+- The analysis includes 4,952 users in group A and 5,011 in group B (a 1.18% difference). For an MDE of +3 p.p. at a 30% baseline, α = 0.05 and 80% power, **2,964 users per group** are needed — the sample is sufficient.
+- 7-day purchase conversion: **A — 27.81%, B — 29.54%**, a lift of +1.73 p.p. (+6.2%).
+- One-sided z-test: **p-value = 0.028** — the lift is statistically significant. However, the two-sided 95% confidence interval for the effect is from −0.05 to +3.51 p.p., and the one-sided lower bound is only +0.24 p.p.: the result is borderline, and the target lift of +3 p.p. was not reached.
 
-## Файлы
-- `sql_metrics.sql` — SQL-запросы продуктовых метрик Яндекс Книг.
-- `yandex_books_ab_test.ipynb` — тетрадь с проверкой гипотезы и анализом A/B-теста.
-- `requirements.txt` — библиотеки для запуска тетради.
+**Recommendations:** the new interface can be considered for rollout after checking guardrail metrics and behavior in segments; adjust the expected effect to ~1.5–2 p.p.; to confirm it with confidence, extend or repeat the test.
+
+## Files
+- `sql_metrics.sql` — SQL queries for the Yandex Books product metrics.
+- `yandex_books_ab_test.ipynb` — notebook with the hypothesis test and A/B test analysis.
+- `requirements.txt` — libraries needed to run the notebook.

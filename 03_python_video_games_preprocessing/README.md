@@ -1,27 +1,29 @@
-# Продажи видеоигр 2000–2013: подготовка и предобработка данных (Python)
+# Video Game Sales 2000–2013: Data Preparation and Preprocessing (Python)
 
-## Описание проекта
-Подготовка исторических данных о продажах видеоигр для дальнейшего анализа игровой индустрии.
+**English** | [Русский](README.ru.md)
 
-**Цель:** очистить и структурировать датасет, отобрать актуальный период 2000–2013 годов и добавить категории оценок для последующего анализа.
+## Overview
+Preparing historical video game sales data for further analysis of the gaming industry.
 
-**Данные:** около 17 тыс. игр — название, платформа, год выпуска, жанр, продажи по регионам (Северная Америка, Европа, Япония и другие), оценки критиков и пользователей, возрастной рейтинг.
+**Goal:** clean and structure the dataset, select the relevant period of 2000–2013 and add rating categories for later analysis.
 
-**Что сделано:**
-- названия столбцов приведены к snake_case, исправлены типы данных;
-- обработаны пропуски: часть строк удалена, продажи заполнены средним по группе «платформа + год», оценки оставлены пустыми;
-- найдены и удалены явные и неявные дубликаты (после нормализации текстовых значений);
-- отобран срез 2000–2013 годов;
-- добавлены категории оценок пользователей и критиков.
+**Data:** about 17 thousand games — title, platform, release year, genre, regional sales (North America, Europe, Japan and others), critic and user scores, age rating.
 
-**Инструменты:** Python, pandas, Jupyter Notebook.
+**What I did:**
+- converted column names to snake_case and fixed data types;
+- handled missing values: dropped some rows, filled sales with the mean of the "platform + year" group, left scores empty;
+- found and removed explicit and implicit duplicates (after normalizing text values);
+- selected the 2000–2013 slice;
+- added user and critic score categories.
 
-## Выводы
-- Исходный датасет — **16 956 строк** с некорректными типами, пропусками и дубликатами. После предобработки удалено 512 строк (**около 3%**), осталось 16 444.
-- Для анализа отобран период 2000–2013 годов: **12 781 строка** в датафрейме `df_actual`.
-- Добавлены поля `user_score_category` и `critic_score_category`: высокая, средняя и низкая оценка, а также «без оценки».
-- **Топ-7 платформ** по числу выпущенных игр: PS2, DS, Wii, PSP, X360, PS3, GBA — лидируют консоли Sony и Nintendo.
-- Данные очищены и готовы для дальнейшего анализа.
+**Tools:** Python, pandas, Jupyter Notebook.
 
-## Файлы
-- `video_games_preprocessing.ipynb` — тетрадь с решением.
+## Results
+- The raw dataset had **16,956 rows** with incorrect types, missing values and duplicates. Preprocessing removed 512 rows (**about 3%**), leaving 16,444.
+- The 2000–2013 period was selected for analysis: **12,781 rows** in the `df_actual` dataframe.
+- Added the `user_score_category` and `critic_score_category` fields: high, medium and low score, plus "no score".
+- **Top 7 platforms** by number of released games: PS2, DS, Wii, PSP, X360, PS3, GBA — Sony and Nintendo consoles lead.
+- The data is clean and ready for further analysis.
+
+## Files
+- `video_games_preprocessing.ipynb` — notebook with the solution.

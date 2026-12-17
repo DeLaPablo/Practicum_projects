@@ -1,40 +1,42 @@
-# Procrastinate Pro+: юнит-экономика и окупаемость каналов привлечения (Python)
+# Procrastinate Pro+: Unit Economics and Payback of Acquisition Channels (Python)
 
-## Описание проекта
-Procrastinate Pro+ — приложение с развлекательным контентом: видео, подкастами и блогами. В начале лета в нём появился спортивный контент, и под его запуск скорректировали маркетинговую стратегию. Интерес к продукту вырос, но выручка перестала расти так же быстро, как расходы на привлечение. По бизнес-модели привлечение должно окупаться за 28 дней.
+**English** | [Русский](README.ru.md)
 
-**Цель:** проанализировать юнит-экономику продукта за первые 28 дней, найти причину стагнации выручки, определить, какие каналы окупаются, и дать рекомендации отделу маркетинга.
+## Overview
+Procrastinate Pro+ is an app with entertainment content: videos, podcasts and blogs. At the start of summer it added sports content, and the marketing strategy was adjusted for the launch. Interest in the product grew, but revenue stopped keeping pace with acquisition spend. Under the business model, user acquisition must pay back within 28 days.
 
-**Данные:** посещения, покупки и ежедневные расходы на рекламу за 01.04–30.11.2024 — около 162 тыс. сессий и 75 тыс. пользователей, 34 тыс. покупок, 4 платных канала привлечения.
+**Goal:** analyse the product's unit economics over the first 28 days, find the cause of revenue stagnation, determine which channels pay back, and give recommendations to the marketing team.
 
-**Что сделано:**
-- предобработка и проверка данных: типы, пропуски, дубликаты, корректность сессий;
-- профили пользователей: дата и канал первой сессии, CAC каждого пользователя из ежедневных расходов канала (сумма CAC сверена с общими затратами), дневной лайфтайм событий и покупок;
-- горизонт анализа: в расчёт LTV и ROI попадают только пользователи с полными 28 днями наблюдений;
-- вовлечённость: DAU, MAU и Stickiness — по продукту и по каналам;
-- CAC, LTV и ROI за 28 дней по месячным когортам, а затем по недельным когортам в разрезе каналов, вместе с конверсией в покупку и скользящим удержанием на 14–28-й день;
-- недельная динамика затрат по каналам;
-- ROI за 10 недель в виде тепловых карт для неокупившихся каналов и расчёт недели окупаемости каждой когорты.
+**Data:** visits, purchases and daily ad spend for 01.04–30.11.2024 — about 162 thousand sessions and 75 thousand users, 34 thousand purchases, 4 paid acquisition channels.
 
-**Инструменты:** Python: pandas, numpy, matplotlib, seaborn; Jupyter Notebook.
+**What I did:**
+- preprocessing and data checks: types, missing values, duplicates, session consistency;
+- user profiles: date and channel of the first session, each user's CAC from the channel's daily spend (total CAC reconciled with total spend), daily lifetime of events and purchases;
+- analysis horizon: LTV and ROI include only users with a full 28 days of observation;
+- engagement: DAU, MAU and Stickiness — for the product overall and by channel;
+- 28-day CAC, LTV and ROI by monthly cohort, then by weekly cohort and channel, together with purchase conversion and rolling retention on days 14–28;
+- weekly spend dynamics by channel;
+- 10-week ROI heatmaps for channels that did not pay back, and the payback week of each cohort.
 
-## Выводы
-- **Интерес к продукту растёт.** С апреля по ноябрь MAU вырос примерно на 55% (с 9 069 до 14 097), средний DAU — почти в 1,8 раза, Stickiness — с 5,3% до 6,2% после запуска спортивного контента.
-- **Окупаемость упала с июня.** Когорты апреля и мая окупались за 28 дней (ROI около +11%). С июня средний CAC вырос с 0,73 до 1,32 (+80%), а LTV за 28 дней — только с 0,82 до 1,20 (+45%), и ROI почти всех месячных когорт стал отрицательным (от −6% до −12%).
-- **Бюджет ушёл в дорогие каналы.** На TipTop и FaceBoom приходится 85% расходов. С июня доля TipTop выросла с 23% до 49%, а доля самого эффективного канала RocketSuperAds сократилась с 26% до 8%.
+**Tools:** Python: pandas, numpy, matplotlib, seaborn; Jupyter Notebook.
 
-| Канал | Доля пользователей | CAC | LTV за 28 дней | Удержание 14–28 д. | ROI за 28 дней |
+## Results
+- **Interest in the product is growing.** From April to November, MAU grew by about 55% (from 9,069 to 14,097), average DAU almost 1.8 times, and Stickiness from 5.3% to 6.2% after the sports content launch.
+- **Payback dropped starting in June.** The April and May cohorts paid back within 28 days (ROI of about +11%). From June, average CAC grew from 0.73 to 1.32 (+80%), while 28-day LTV grew only from 0.82 to 1.20 (+45%), and ROI turned negative for almost all monthly cohorts (from −6% to −12%).
+- **The budget moved to expensive channels.** TipTop and FaceBoom account for 85% of spend. From June, TipTop's share grew from 23% to 49%, while the share of the most efficient channel, RocketSuperAds, fell from 26% to 8%.
+
+| Channel | Share of users | CAC | 28-day LTV | Retention, days 14–28 | 28-day ROI |
 |---|---|---|---|---|---|
-| FaceBoom | 38% | 1,11 | 0,53 | 1,3% | −52% |
-| TipTop | 24% | 1,83 | 1,86 | 20,0% | +2% (с июня −4%) |
-| RocketSuperAds | 19% | 0,64 | 1,47 | 10,0% | +130% |
-| MediaTornado | 19% | 0,26 | 0,42 | 10,3% | +60% |
+| FaceBoom | 38% | 1.11 | 0.53 | 1.3% | −52% |
+| TipTop | 24% | 1.83 | 1.86 | 20.0% | +2% (−4% from June) |
+| RocketSuperAds | 19% | 0.64 | 1.47 | 10.0% | +130% |
+| MediaTornado | 19% | 0.26 | 0.42 | 10.3% | +60% |
 
-- **FaceBoom не окупается даже за 10 недель:** ни одна из 25 недельных когорт не вышла в плюс, лучший результат — −31%. Конверсия в покупку нормальная (около 11%), но пользователи почти не возвращаются, и ROI перестаёт расти после 2–3 недель.
-- **TipTop окупается, но всё медленнее.** У канала самая вовлечённая аудитория: с июня удержание выросло до 23%, конверсия — до 12%. Но после роста бюджета CAC вырос в 2,7 раза (с 0,81 до 2,17), и медианный срок окупаемости увеличился с 2 до 4 недель, а с конца августа — до 5–7 недель, за пределы 28 дней.
+- **FaceBoom does not pay back even in 10 weeks:** none of the 25 weekly cohorts broke even, the best result is −31%. Purchase conversion is normal (about 11%), but users almost never come back, and ROI stops growing after 2–3 weeks.
+- **TipTop pays back, but more and more slowly.** The channel has the most engaged audience: from June, retention grew to 23% and conversion to 12%. But after the budget increase, CAC grew 2.7 times (from 0.81 to 2.17), and the median payback period went from 2 to 4 weeks, and from late August to 5–7 weeks — beyond the 28-day target.
 
-**Рекомендации:** сократить или приостановить закупку в FaceBoom и протестировать канал заново с другим таргетингом; снизить бюджет TipTop до уровня, при котором CAC возвращается к прежним значениям; вернуть и постепенно наращивать бюджет окупаемых RocketSuperAds и MediaTornado, контролируя CAC; отслеживать ROI по недельным когортам каналов еженедельно.
+**Recommendations:** cut or pause spending on FaceBoom and re-test the channel with different targeting; reduce TipTop's budget to a level where CAC returns to its previous values; restore and gradually increase the budget of the profitable RocketSuperAds and MediaTornado channels while keeping CAC under control; track ROI by weekly cohort and channel every week.
 
-## Файлы
-- `procrastinate_pro_unit_economics.ipynb` — тетрадь с решением.
-- `requirements.txt` — библиотеки для запуска тетради.
+## Files
+- `procrastinate_pro_unit_economics.ipynb` — notebook with the solution.
+- `requirements.txt` — libraries needed to run the notebook.

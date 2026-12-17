@@ -1,30 +1,32 @@
-# A/B-тест нового алгоритма рекомендаций (Python, статистика)
+# A/B Test of a New Recommendation Algorithm (Python, Statistics)
 
-## Описание проекта
-Развлекательное приложение с «бесконечной» лентой коротких видео зарабатывает на платной подписке без рекламы и на показе рекламы пользователям без подписки. Команда рекомендательных систем разработала новый алгоритм, который, по её мнению, показывает пользователям более интересный контент.
+**English** | [Русский](README.ru.md)
 
-**Цель:** рассчитать параметры A/B-теста, проверить корректность его проведения и оценить, улучшает ли новый алгоритм вовлечённость новых пользователей.
+## Overview
+An entertainment app with an "infinite" feed of short videos earns money from an ad-free paid subscription and from showing ads to users without a subscription. The recommender systems team built a new algorithm that, in their view, shows users more interesting content.
 
-**Данные:** сессии пользователей приложения — исторические данные за 11.08–23.09.2025 (~436 тыс. сессий), первый день теста (14.10.2025) и весь период теста (14.10–02.11.2025).
+**Goal:** calculate the A/B test parameters, check that the test was run correctly and evaluate whether the new algorithm improves engagement of new users.
 
-**Что сделано:**
-- исследовательский анализ: динамика активных и зарегистрированных пользователей, распределение числа просмотренных страниц в первой сессии;
-- выбор целевой метрики — доля успешных первых сессий (4 и более просмотренных страниц) — и оценка её базового уровня;
-- расчёт размера выборки под относительный MDE (`statsmodels`, `NormalIndPower`) и длительности теста по историческому трафику;
-- мониторинг теста по первому дню: размер групп, пересечения пользователей, однородность групп по устройствам и регионам;
-- формулировка гипотез, прокси- и барьерных метрик;
-- проверка результата односторонним z-тестом для долей (α = 0,05) и оценка чувствительности теста через доверительный интервал разницы.
+**Data:** app user sessions — historical data for 11.08–23.09.2025 (~436 thousand sessions), the first day of the test (14.10.2025) and the full test period (14.10–02.11.2025).
 
-**Инструменты:** Python, pandas, matplotlib, statsmodels, Jupyter Notebook.
+**What I did:**
+- exploratory analysis: dynamics of active and registered users, distribution of pages viewed in the first session;
+- chose the target metric — the share of successful first sessions (4 or more pages viewed) — and estimated its baseline;
+- calculated the sample size for a relative MDE (`statsmodels`, `NormalIndPower`) and the test duration based on historical traffic;
+- monitored the test on its first day: group sizes, user overlap, group homogeneity by device and region;
+- formulated hypotheses, proxy and guardrail metrics;
+- evaluated the result with a one-sided z-test for proportions (α = 0.05) and assessed test sensitivity with a confidence interval for the difference.
 
-## Выводы
-- **Базовый уровень целевой метрики** — около **31%** успешных первых сессий, метрика стабильна по дням (колебания в пределах ~2 п.п.).
-- **Параметры теста:** чтобы поймать относительный рост метрики на 3% (с 30% до 30,9%) при α = 0,05 и мощности 0,8, нужно **41 041 пользователь в группу**. Расчётная длительность — 9 дней по общему трафику, но в тест попадают только новые пользователи, поэтому реальный набор займёт около 19 дней.
-- **Тест прошёл корректно:** группы отличаются по размеру на 0,74%, пересечений пользователей нет, структура по устройствам и регионам совпадает (расхождения до ~2 п.п.). Доли считались по уникальным пользователям — расчёт по сессиям давал ложный перекос по регионам до 6 п.п.
-- **В тесте участвовали 30 579 пользователей** (15 163 в группе A, 15 416 в группе B) — около 37% от необходимого объёма, поэтому тест недостаточно чувствителен для эффекта в 3%.
-- **Новый алгоритм не улучшил метрику:** доля успешных первых сессий — 31,57% в группе A и 31,47% в группе B (разница −0,11 п.п.). Z-тест: z = −0,198, **p-value = 0,578** — оснований отвергнуть нулевую гипотезу нет. 95%-й доверительный интервал разницы (от −1,15 до +0,94 п.п.) включает и ноль, и целевой эффект, так что рост на 3% по этим данным нельзя ни подтвердить, ни исключить.
+**Tools:** Python, pandas, matplotlib, statsmodels, Jupyter Notebook.
 
-**Рекомендации:** не внедрять алгоритм в текущем виде — данных в пользу улучшения нет. Если рост на 3% важен для бизнеса, продлить тест до ~41 тыс. новых пользователей в каждой группе; параллельно проверить прокси-метрики и отдельные сегменты аудитории.
+## Results
+- **Baseline of the target metric:** about **31%** of first sessions are successful; the metric is stable day to day (fluctuations within ~2 p.p.).
+- **Test parameters:** to detect a 3% relative lift (from 30% to 30.9%) with α = 0.05 and power 0.8, the test needs **41,041 users per group**. The estimated duration is 9 days based on total traffic, but only new users enter the test, so actual recruitment would take about 19 days.
+- **The test ran correctly:** group sizes differ by 0.74%, there is no user overlap, and the device and region structure matches (differences up to ~2 p.p.). Shares were calculated per unique user — calculating them per session produced a false regional skew of up to 6 p.p.
+- **30,579 users took part in the test** (15,163 in group A, 15,416 in group B) — about 37% of the required sample, so the test is not sensitive enough to detect a 3% effect.
+- **The new algorithm did not improve the metric:** the share of successful first sessions is 31.57% in group A and 31.47% in group B (a difference of −0.11 p.p.). Z-test: z = −0.198, **p-value = 0.578** — no grounds to reject the null hypothesis. The 95% confidence interval for the difference (from −1.15 to +0.94 p.p.) includes both zero and the target effect, so a 3% lift can be neither confirmed nor ruled out with this data.
 
-## Файлы
-- `ab_test_recommendations.ipynb` — тетрадь с решением.
+**Recommendations:** do not roll out the algorithm in its current form — there is no evidence of improvement. If a 3% lift matters to the business, extend the test to ~41 thousand new users per group; in parallel, check proxy metrics and individual audience segments.
+
+## Files
+- `ab_test_recommendations.ipynb` — notebook with the solution.

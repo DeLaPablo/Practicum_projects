@@ -1,27 +1,29 @@
-# Инвестиции в стартапы: в какую отрасль и как вкладываться (Python)
+# Startup Investments: Which Industry and How to Invest (Python)
 
-## Описание проекта
-Итоговый проект модуля. Финансовая компания, работающая с венчурными инвестициями, рассматривает выход на рынок стартапов — покупку компаний и их развитие.
+**English** | [Русский](README.ru.md)
 
-**Цель:** на исторических данных ответить на два вопроса — в какую отрасль целесообразно инвестировать и какой тип финансирования для этого уместен (по состоянию на 2015 год).
+## Overview
+The final project of a course module. A financial company working with venture investments is considering entering the startup market — buying companies and growing them.
 
-**Данные:** база стартапов — 54 294 компании с объёмами, типами и датами привлечённых инвестиций, плюс статистика возвратов средств по типам финансирования.
+**Goal:** use historical data to answer two questions — which industry is worth investing in and which type of funding fits it (as of 2015).
 
-**Что сделано:**
-- предобработка: очистка и приведение типов, обработка дат, удаление пустых дубликатов, нормализация текстовых значений (без неё один сегмент рынка распознавался как несколько: 848 сегментов вместо 394);
-- инжиниринг признаков: группы по срокам финансирования, классификация сегментов на массовые, средние и нишевые;
-- поиск выбросов методом межквартильного размаха отдельно по каждому сегменту;
-- сравнение типов финансирования по объёму и популярности, динамика рынка по годам, рост сегментов и доля возвращаемых средств.
+**Data:** a startup database of 54,294 companies with the amounts, types and dates of raised investments, plus statistics on returns by funding type.
 
-**Инструменты:** Python, pandas, matplotlib, seaborn, Jupyter Notebook.
+**What I did:**
+- preprocessing: cleaning and type conversion, date handling, removing empty duplicates, normalizing text values (without it, one market segment was recognized as several: 848 segments instead of 394);
+- feature engineering: groups by funding duration, classification of segments into mass, mid-size and niche;
+- outlier detection with the interquartile range method, separately for each segment;
+- comparison of funding types by volume and popularity, market dynamics by year, segment growth and the share of returned funds.
 
-## Выводы
-- Финансирование распределено **крайне неравномерно**: компании с финансированием дольше года (30% датасета) получают 62% всех средств; 12% сегментов рынка вмещают 89% компаний.
-- С 2005 по 2013 год объём финансирования вырос в 4,9 раза, а число раундов — в 13,6 раза: типичный раунд уменьшился с **4,5 до 0,56 млн $**. Деньги стали доступнее для большего числа компаний, но каждая получала меньше.
-- **Венчурные инвестиции** — единственный тип, который лидирует одновременно по объёму (129 млрд $) и по числу компаний (18 820), и единственный, у которого доля возвращаемых средств росла все пять лет подряд.
-- В 2014 году рынок сократился на 40%, но 10 из 48 массовых сегментов продолжили расти; лидер — **Medical (+171,6%)**.
+**Tools:** Python, pandas, matplotlib, seaborn, Jupyter Notebook.
 
-**Рекомендации:** отрасль — Medical, запасной вариант — Internet (высокий темп, три года непрерывного роста, сопоставимый с лидерами объём); тип финансирования — венчурные инвестиции.
+## Results
+- Funding is distributed **extremely unevenly**: companies funded for more than a year (30% of the dataset) receive 62% of all money; 12% of market segments contain 89% of companies.
+- From 2005 to 2013, total funding grew 4.9 times and the number of rounds 13.6 times: the typical round shrank from **$4.5M to $0.56M**. Money became available to more companies, but each got less.
+- **Venture funding** is the only type that leads both in volume ($129B) and in the number of companies (18,820), and the only one whose share of returned funds grew five years in a row.
+- In 2014 the market shrank by 40%, but 10 of 48 mass segments kept growing; the leader is **Medical (+171.6%)**.
 
-## Файлы
-- `startup_investment_research.ipynb` — тетрадь с решением.
+**Recommendations:** industry — Medical, with Internet as a backup (high growth rate, three years of continuous growth, volume comparable to the leaders); funding type — venture investments.
+
+## Files
+- `startup_investment_research.ipynb` — notebook with the solution.

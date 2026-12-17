@@ -1,29 +1,31 @@
-# Сервис аренды самокатов GoFast: проверка продуктовых гипотез (Python, статистика)
+# GoFast Scooter Rental: Testing Product Hypotheses (Python, Statistics)
 
-## Описание проекта
-Анализ данных сервиса проката самокатов GoFast за год: демография пользователей, поведение в поездках, выручка и выгода платной подписки.
+**English** | [Русский](README.ru.md)
 
-**Цель:** проверить, выгодна ли сервису подписка Ultra по сравнению с бесплатным тарифом Free, и оценить продуктовые идеи — скидку за длинные поездки и доплату за превышение дистанции.
+## Overview
+An analysis of one year of data from the GoFast scooter rental service: user demographics, riding behavior, revenue and the benefit of a paid subscription.
 
-**Данные:** три таблицы — пользователи (возраст, город, тип подписки), 18 068 поездок (дистанция, длительность, дата) и тарифы (цена минуты, цена старта, абонентская плата).
+**Goal:** check whether the Ultra subscription is more profitable for the service than the free Free plan, and evaluate product ideas — a discount for long rides and a surcharge for exceeding a distance threshold.
 
-**Что сделано:**
-- предобработка: типы данных, месяц поездки, удаление дубликатов, округление длительности до целых минут (оплата поминутная);
-- исследовательский анализ: города, доля подписчиков, возраст, распределение длительности поездок;
-- расчёт помесячной выручки с каждого пользователя по тарифной формуле;
-- проверка трёх гипотез t-тестами (одновыборочным и для независимых выборок, α = 0.05);
-- моделирование длительности и дистанции поездок нормальным распределением (CDF, PPF).
+**Data:** three tables — users (age, city, subscription type), 18,068 rides (distance, duration, date) and tariffs (price per minute, start fee, subscription fee).
 
-**Инструменты:** Python, pandas, matplotlib, SciPy (`scipy.stats`), Jupyter Notebook.
+**What I did:**
+- preprocessing: data types, ride month, duplicate removal, rounding duration up to whole minutes (billing is per minute);
+- exploratory analysis: cities, share of subscribers, age, ride duration distribution;
+- calculated monthly revenue per user using the tariff formula;
+- tested three hypotheses with t-tests (one-sample and independent samples, α = 0.05);
+- modeled ride duration and distance with a normal distribution (CDF, PPF).
 
-## Выводы
-- Без подписки ездят **54%** пользователей, с подпиской Ultra — **46%**. Средняя поездка — 17,8 мин, половина поездок укладывается в 14–22 минуты.
-- **Подписчики ездят дольше:** 18,6 мин против 17,4 мин, p < 0,001. Разница значимая, но небольшая — около минуты.
-- **Дистанция подписчиков не превышает оптимальные для износа 3130 м:** p = 0,92, оснований считать иначе нет.
-- **Подписчики приносят больше выручки:** 359 ₽ против 322 ₽ в месяц (**+11%**), p < 0,001.
-- Поездки длиннее 30 минут — лишь **около 2%**, а поездки 20–30 минут — **около 38%**. 90% поездок короче **4,5 км**.
+**Tools:** Python, pandas, matplotlib, SciPy (`scipy.stats`), Jupyter Notebook.
 
-**Рекомендации:** развивать подписку Ultra; привязывать промо для подписчиков к поездкам 20–30 минут, а не к редким поездкам длиннее 30 минут; использовать 4,5 км как ориентир порога дистанции для доплаты.
+## Results
+- **54%** of users ride without a subscription, **46%** with Ultra. The average ride lasts 17.8 minutes; half of all rides take 14–22 minutes.
+- **Subscribers ride longer:** 18.6 vs 17.4 minutes, p < 0.001. The difference is significant but small — about a minute.
+- **Subscribers' rides do not exceed the 3,130 m that is optimal for wear:** p = 0.92, no grounds to conclude otherwise.
+- **Subscribers bring more revenue:** 359 vs 322 RUB per month (**+11%**), p < 0.001.
+- Rides longer than 30 minutes are only **about 2%**, while 20–30-minute rides are **about 38%**. 90% of rides are shorter than **4.5 km**.
 
-## Файлы
-- `scooter_subscription_hypotheses.ipynb` — тетрадь с решением.
+**Recommendations:** develop the Ultra subscription; tie subscriber promotions to 20–30-minute rides rather than to rare rides over 30 minutes; use 4.5 km as a reference threshold for a distance surcharge.
+
+## Files
+- `scooter_subscription_hypotheses.ipynb` — notebook with the solution.

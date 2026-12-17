@@ -1,34 +1,36 @@
-# Сервис доставки еды «Всё.из.кафе»: ключевые метрики и дашборд (SQL, DataLens)
+# "Vsyo.iz.kafe" Food Delivery: Key Metrics and Dashboard (SQL, DataLens)
 
-## Описание проекта
-Расчёт и визуализация ключевых бизнес-метрик сервиса доставки еды в Саранске за май — июнь 2021 года и аналитическая записка с гипотезами и рекомендациями.
+**English** | [Русский](README.ru.md)
 
-**Цель:** оценить состояние клиентской базы и дохода сервиса и определить, какие гипотезы проверять в первую очередь.
+## Overview
+Calculation and visualization of the key business metrics of a food delivery service in Saransk for May–June 2021, plus an analytical memo with hypotheses and recommendations.
 
-**Данные:** схема `rest_analytics` в PostgreSQL — события пользователей в приложении (посещения, заказы, выручка, комиссия), города, рестораны-партнёры и блюда.
+**Goal:** assess the state of the customer base and revenue, and decide which hypotheses to test first.
 
-**Метрики:** DAU (клиенты, оформившие заказ), Conversion Rate, средний чек (комиссия сервиса с заказа), LTV ресторанов и блюд, Retention Rate первой недели — общий и по месячным когортам.
+**Data:** the `rest_analytics` schema in PostgreSQL — user events in the app (visits, orders, revenue, commission), cities, partner restaurants and dishes.
 
-**Инструменты:** SQL (PostgreSQL): CTE, оконные функции, `FILTER`, `DATE_TRUNC`, `CASE`; Yandex DataLens: QL-чарты и дашборд с аналитической запиской.
+**Metrics:** DAU (customers who placed an order), Conversion Rate, average check (the service's commission per order), LTV of restaurants and dishes, first-week Retention Rate — overall and by monthly cohort.
 
-**Дашборд:** https://datalens.yandex/sow9s2erkaqqb
+**Tools:** SQL (PostgreSQL): CTEs, window functions, `FILTER`, `DATE_TRUNC`, `CASE`; Yandex DataLens: QL charts and a dashboard with an analytical memo.
 
-## Выводы
-- **DAU нестабилен и не растёт:** от 17 до 85 клиентов в день, в среднем около 48; в последнюю неделю июня — 26–33, примерно вдвое ниже середины месяца.
-- **Конверсия относительно стабильна** (0,18–0,43, в среднем около 0,29): при падении DAU первое направление проверки — приток аудитории.
-- **Средний чек вырос на 8,7%** (135,88 → 147,66 ₽) при росте заказов на 5,4%. Источник роста — гипотеза, её нужно проверить декомпозицией по ресторанам и блюдам.
-- **Основная потеря клиентов — в первые сутки:** на первый день возвращаются 13,8% новых клиентов, на пятый — 3,7%. Июньская когорта удерживается хуже майской: 2,5% против 4,6% на седьмой день.
-- **Высокая концентрация дохода:** из 21 ресторана-партнёра два лидера дают **54,4% LTV** (по 27% каждый).
-- **Проблема качества данных:** разметка блюд противоречит названиям (брокколи размечена как мясное и рыбное блюдо), поэтому выводы о составе меню по ней делать нельзя.
+**Dashboard:** https://datalens.yandex/sow9s2erkaqqb
 
-**Рекомендации:** в первую очередь стабилизировать посещаемость и найти причину спада в конце июня; параллельно задать целевой Retention Rate и выяснить причину ухудшения июньской когорты; исправить разметку блюд; снизить зависимость от двух ресторанов-лидеров.
+## Results
+- **DAU is unstable and not growing:** from 17 to 85 customers per day, about 48 on average; in the last week of June it fell to 26–33, roughly half of the mid-month level.
+- **Conversion is relatively stable** (0.18–0.43, about 0.29 on average): with DAU falling, audience inflow is the first thing to investigate.
+- **The average check grew by 8.7%** (135.88 → 147.66 RUB) while orders grew by 5.4%. The source of growth is a hypothesis that needs to be checked by breaking it down by restaurant and dish.
+- **Most customers are lost on the first day:** 13.8% of new customers return on day 1 and 3.7% on day 5. The June cohort retains worse than the May one: 2.5% vs 4.6% on day 7.
+- **Revenue is highly concentrated:** out of 21 partner restaurants, the two leaders account for **54.4% of LTV** (27% each).
+- **Data quality issue:** dish labels contradict dish names (broccoli is labeled as a meat and fish dish), so no conclusions about the menu mix can be drawn from them.
 
-## Файлы
-- `01_dau.sql` — DAU: клиенты, оформившие заказ, по дням.
-- `02_conversion_rate.sql` — конверсия в заказ по дням.
-- `03_average_order_value.sql` — средний чек по месяцам.
-- `04_ltv_top3_restaurants.sql` — топ-3 ресторана по LTV.
-- `05_ltv_top2_share.sql` — доля двух лидеров в общем LTV.
-- `06_ltv_top5_dishes.sql` — топ-5 блюд по LTV в ресторанах-лидерах.
-- `07_retention_first_week.sql` — Retention Rate первой недели.
-- `08_retention_cohorts.sql` — Retention Rate по когортам мая и июня.
+**Recommendations:** first, stabilize traffic and find the cause of the late-June drop; in parallel, set a target Retention Rate and find out why the June cohort performs worse; fix the dish labels; reduce dependence on the two leading restaurants.
+
+## Files
+- `01_dau.sql` — DAU: customers who placed an order, by day.
+- `02_conversion_rate.sql` — conversion to order, by day.
+- `03_average_order_value.sql` — average check by month.
+- `04_ltv_top3_restaurants.sql` — top 3 restaurants by LTV.
+- `05_ltv_top2_share.sql` — the two leaders' share of total LTV.
+- `06_ltv_top5_dishes.sql` — top 5 dishes by LTV in the leading restaurants.
+- `07_retention_first_week.sql` — first-week Retention Rate.
+- `08_retention_cohorts.sql` — Retention Rate for the May and June cohorts.
